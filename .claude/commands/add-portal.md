@@ -126,7 +126,12 @@ Do not proceed to Step 5 until search, detail, and tests all pass.
    cd .agents/skills/<name>/cli && bun install && cd ../../../..
    ```
    (Skip if the skill is zero-dependency and they don't care about typecheck types.)
-3. Note that the skill auto-triggers from its `SKILL.md` description - no other wiring is needed.
+3. Expose the new skill to Claude Code (which only loads `.claude/skills/`) by running:
+   ```bash
+   python tools/sync_claude_skills.py
+   ```
+   This writes a thin wrapper at `.claude/skills/<name>/SKILL.md` that points at the `.agents/skills/<name>/SKILL.md` source, so the portal becomes callable as `/<name>`. Codex and other Agent Skills clients pick up the `.agents/skills/` copy directly.
+4. Note that the skill auto-triggers from its `SKILL.md` description - no other wiring is needed.
 
 ---
 

@@ -19,3 +19,5 @@ Use the command-named Codex skills in `.agents/skills/`:
 | `/upskill` | `$upskill` |
 
 The `.claude/commands/*.md` and `.claude/skills/*` files remain the behavioral source of truth. `$setup` is the reliable Codex invocation; in Codex surfaces where skills appear in the slash menu, `/setup` may also be selectable.
+
+The reverse direction is handled too: Claude Code only loads `.claude/skills/`, so `python tools/sync_claude_skills.py` generates thin wrappers there for every `.agents/skills/*-search` portal (callable as `/linkedin-search`, `/jobs-ch-search`, etc.). `/job-search` is a Claude-only alias of `/scrape`.

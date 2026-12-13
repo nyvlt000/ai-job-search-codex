@@ -96,7 +96,11 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 - `cv/` - LaTeX CV variants (moderncv template, banking style)
 - `cover_letters/` - LaTeX cover letters (custom cover.cls template)
 - `.claude/skills/` - AI skill definitions for the application workflow
-- `.agents/skills/` - Job search CLI tools
+- `.agents/skills/` - Job search CLI tools (source of truth for portal skills; also used by Codex)
+- `.claude/skills/*-search/` - Generated Claude Code wrappers for the portal skills (`python tools/sync_claude_skills.py`)
+
+## Claude Code Commands
+All workflows are callable as slash commands in Claude Code from the repo root: `/setup`, `/scrape` (alias `/job-search`), `/rank`, `/apply <url or text>`, `/interview`, `/outcome`, `/expand`, `/upskill`, `/html-report`, `/notion-sync`, `/add-template`, `/add-portal`, `/reset`, plus single-portal searches `/linkedin-search`, `/jobs-ch-search`, `/jobscout24-search`, `/freehire-search`.
 
 ## Workflow for New Job Applications
 1. User provides a job posting (URL or text)

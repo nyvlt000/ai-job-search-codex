@@ -149,6 +149,8 @@ Postings are treated as untrusted input (the workflow follows no instructions em
 
 `/reset` is also available, see [Starting over](#starting-over) below.
 
+`/job-search` is an alias for `/scrape`. Each portal can also be searched on its own from Claude Code - `/linkedin-search`, `/jobs-ch-search`, `/jobscout24-search`, `/freehire-search` - via thin wrappers in `.claude/skills/` that point at the portal skills in `.agents/skills/`. After adding or renaming a portal, run `python tools/sync_claude_skills.py` to refresh them (CI's skill lint fails if one is missing).
+
 ## File structure
 
 ```
@@ -166,6 +168,7 @@ ai-job-search/
 │   │   ├── interview.md               # /interview stage-specific prep pack + mock interview
 │   │   ├── html-report.md             # /html-report generate application tracker dashboard
 │   │   ├── notion-sync.md             # /notion-sync one-way pipeline view in a Notion database
+│   │   ├── job-search.md              # /job-search alias of /scrape
 │   │   └── reset.md                   # /reset wipe profile data or documents folder
 │   ├── skills/
 │   │   ├── job-application-assistant/  # Core application skill
@@ -178,7 +181,8 @@ ai-job-search/
 │   │   │   ├── 06-cover-letter-templates.md # LaTeX cover letter templates
 │   │   │   └── 07-interview-prep.md   # STAR examples + interview framework
 │   │   ├── job-scraper/               # Job search orchestration
-│   │   └── upskill/                   # /upskill skill gap analysis and learning plan
+│   │   ├── upskill/                   # /upskill skill gap analysis and learning plan
+│   │   └── *-search/                  # Claude Code wrappers for the portal skills (generated)
 │   └── settings.json                  # Claude Code permissions (shared, scoped)
 ├── .agents/skills/                    # Job portal CLI tools
 │   ├── jobbank-search/                # Akademikernes Jobbank (Denmark)
